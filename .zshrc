@@ -93,4 +93,7 @@ fi
 
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh --shims)"
+  # run the next command if errors appear when tabbing
+  # `mise use -g usage`
+  eval "$(mise completion zsh)"
 fi
