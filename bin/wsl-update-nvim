@@ -1,16 +1,15 @@
-#/bin/sh
-
-version="$1"
-
-if [ -z "$version" ]; then
-  print "Usage: wsl-update-nvim 0.12.0"
-  exit 1
-fi
+#!/bin/sh
 
 image_name=nvim-linux-x86_64.appimage
 
+if [ -n "$1" ]; then
+  version="download/v$1"
+else
+  version="latest/download"
+fi
+
 set -x
 
-curl -LO https://github.com/neovim/neovim/releases/download/v$version/$image_name
+curl -fLO "https://github.com/neovim/neovim/releases/$version/$image_name"
 chmod u+x $image_name
 sudo mv $image_name /usr/local/bin/nvim
